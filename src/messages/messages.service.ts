@@ -1,0 +1,16 @@
+import { Injectable } from "@nestjs/common";
+import { MessagesRepository } from "./messages.reposetories";
+
+@Injectable()
+export class MessagesService {
+    constructor(public messagesRepo: MessagesRepository){}
+    findAll(){
+        return this.messagesRepo.findAll()
+    }
+    findOne(id: string){
+        return this.messagesRepo.findOne(id)
+    }
+    create(content: string){
+        return this.messagesRepo.create(content)
+    }
+}
